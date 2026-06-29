@@ -1,0 +1,16 @@
+# Challenge 1 — Findings
+
+## What I asked the agent
+
+* What resources do I have in this account?
+* Is anything unhealthy right now?
+* Give me a health summary of my environment.
+
+## What the agent told me
+
+The AWS DevOps Agent analyzed my AWS account and discovered resources deployed across multiple AWS Regions. It provided a plain-English summary of the infrastructure, including the number of resources, active Regions, and key AWS services such as Lambda, API Gateway, EventBridge, MemoryDB, and ElastiCache. It also provided information about the health of my environment based on my questions.
+
+## Evidence
+
+* Screenshot of the DevOps Agent response showing the discovered AWS resources.
+* Screenshot of the health summary conversation.

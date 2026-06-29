@@ -1,0 +1,18 @@
+# Challenge 5 — Findings
+
+## What I built and how I broke it
+
+I created a Lambda function named `challenge5-timeout-fn` that intentionally sleeps for 60 seconds while the Lambda timeout was configured to only 5 seconds. This caused every invocation to fail with a timeout error.
+
+## What the agent found
+
+The AWS DevOps Agent identified that the Lambda execution exceeded its configured timeout. The code was waiting longer than the Lambda timeout setting, causing the function to terminate before completion.
+
+## Fix applied
+
+I increased the Lambda timeout from 5 seconds to 1 minute, allowing the function to complete successfully.
+
+## Evidence
+
+- [x] Screenshot of the DevOps Agent identifying the timeout root cause.
+- [x] Screenshot showing successful Lambda execution and CloudWatch alarm returning to OK.

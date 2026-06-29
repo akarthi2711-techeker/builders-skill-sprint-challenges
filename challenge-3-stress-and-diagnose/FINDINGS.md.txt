@@ -1,0 +1,49 @@
+# Challenge 3 – EC2 High CPU Investigation
+
+## Objective
+Investigate an EC2 instance experiencing high CPU utilization using AWS DevOps Agent and CloudWatch, identify the root cause, and remediate the issue.
+
+## Environment
+- Region: us-east-1
+- Service: Amazon EC2
+- Monitoring: Amazon CloudWatch
+- Investigation: AWS DevOps Agent
+- Access: AWS Systems Manager Session Manager
+
+## Alarm
+- Alarm Name: challenge3-high-cpu
+- Initial State: ALARM
+- Final State: OK
+
+## Investigation Summary
+AWS DevOps Agent analyzed the EC2 instance and determined that CPU utilization remained at approximately 99.99%.
+
+## Root Cause
+The EC2 instance was intentionally configured as a stress test.
+
+The UserData script launched two infinite bash loops:
+
+while true; do :; done
+
+These processes consumed nearly 100% CPU continuously, triggering the CloudWatch alarm.
+
+## Mitigation
+1. Connect to the instance using Session Manager.
+2. Identify the CPU-intensive bash processes.
+3. Terminate the processes.
+4. Verify CPU utilization decreases.
+5. Confirm the CloudWatch alarm changes from ALARM to OK.
+
+## Result
+- Root cause identified successfully.
+- Infinite loop processes terminated.
+- CPU utilization returned to normal.
+- CloudWatch alarm returned to OK.
+
+## Skills Demonstrated
+- Amazon EC2
+- Amazon CloudWatch
+- AWS DevOps Agent
+- AWS Systems Manager
+- Linux process management
+- Performance troubleshooting

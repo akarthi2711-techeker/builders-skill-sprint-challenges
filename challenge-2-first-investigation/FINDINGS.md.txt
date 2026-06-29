@@ -1,0 +1,14 @@
+# Challenge 2 — Findings
+
+## Root cause
+
+The Lambda function failed because it referenced the variable `config`, but that variable was never defined. Every invocation produced a `NameError`.
+
+## Fix applied
+
+Updated the Lambda function to define the `config` variable before using it:
+
+```python
+def handler(event, context):
+    config = event.get("config", {"value": "Challenge 2 Fixed"})
+    return {"result": config["value"]}
